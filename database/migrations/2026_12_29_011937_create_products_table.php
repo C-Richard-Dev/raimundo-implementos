@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Enums\Products\ProductStatus;
 
 return new class extends Migration
 {
@@ -25,7 +24,7 @@ return new class extends Migration
             $table->boolean('is_active')
                 ->default(true);
             $table->string('status')
-                ->default(ProductStatus::ACTIVE);
+                ->nullable();
             $table->foreignId('category_id')
                 ->constrained()
                 ->onDelete('cascade');
